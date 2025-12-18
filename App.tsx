@@ -9,6 +9,66 @@ import Translator from './pages/Translator';
 import VoiceTranslator from './pages/VoiceTranslator';
 import History from './pages/History';
 
+// Attractive, Professional Translation & AI Logo
+export const Logo: React.FC<{ size?: number; className?: string }> = ({ size = 32, className = "" }) => (
+  <svg 
+    width={size} 
+    height={size} 
+    viewBox="0 0 40 40" 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+    className={`${className} drop-shadow-lg`}
+  >
+    <defs>
+      <linearGradient id="logo-gradient-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#6366f1" />
+        <stop offset="100%" stopColor="#a855f7" />
+      </linearGradient>
+      <linearGradient id="logo-gradient-secondary" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#ec4899" />
+        <stop offset="100%" stopColor="#f43f5e" />
+      </linearGradient>
+      <filter id="ai-glow">
+        <feGaussianBlur stdDeviation="1.5" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    
+    {/* Background Glow */}
+    <circle cx="20" cy="20" r="18" fill="url(#logo-gradient-primary)" fillOpacity="0.1" />
+    
+    {/* Interlocking Speech Bubbles - Visual Metaphor for Translation */}
+    <path 
+      d="M26 10H14C11.7909 10 10 11.7909 10 14V22C10 24.2091 11.7909 26 14 26H16L12 30V26H14" 
+      stroke="url(#logo-gradient-primary)" 
+      strokeWidth="2.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+    <path 
+      d="M14 18H26C28.2091 18 30 19.7909 30 22V28C30 30.2091 28.2091 32 26 32H24L28 36V32H26" 
+      stroke="url(#logo-gradient-secondary)" 
+      strokeWidth="2.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+      className="opacity-90"
+    />
+    
+    {/* AI "Engine" Sparkle Icon in the center */}
+    <path 
+      d="M20 14V20M17 17H23" 
+      stroke="white" 
+      strokeWidth="2" 
+      strokeLinecap="round" 
+      filter="url(#ai-glow)"
+    />
+    
+    {/* Orbiting particles symbolizing intelligence */}
+    <circle cx="32" cy="12" r="2.5" fill="#fbbf24" className="animate-pulse" />
+    <circle cx="8" cy="30" r="1.5" fill="#818cf8" />
+  </svg>
+);
+
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -84,13 +144,13 @@ const Topbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) => {
           >
             <i className="fas fa-bars text-xl"></i>
           </button>
-          <Link to="/translator" className="flex items-center gap-2 text-xl font-bold bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
-            <i className="fas fa-language"></i>
-            <span>LinguistAI</span>
+          <Link to="/translator" className="flex items-center gap-2.5 text-xl font-bold">
+            <Logo size={32} />
+            <span className="bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent tracking-tight">LinguistAI</span>
           </Link>
         </div>
         <div className="flex items-center gap-4">
-          <Link to="/voice" className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 text-sm transition-all border border-indigo-500/20">
+          <Link to="/voice" className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 text-sm font-medium transition-all border border-indigo-500/20">
             <i className="fas fa-microphone"></i>
             <span>Live Translate</span>
           </Link>
@@ -125,9 +185,9 @@ const Sidebar: React.FC<{ user: User; isOpen: boolean; onClose: () => void; onLo
       >
         <div className="flex flex-col h-full">
           <div className="p-6 border-b border-white/5 flex justify-between items-center">
-            <div className="flex items-center gap-2 text-xl font-bold bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
-              <i className="fas fa-language"></i>
-              <span>LinguistAI</span>
+            <div className="flex items-center gap-3 text-xl font-bold">
+              <Logo size={32} />
+              <span className="bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent tracking-tight">LinguistAI</span>
             </div>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors text-slate-400">
               <i className="fas fa-times"></i>
@@ -135,7 +195,7 @@ const Sidebar: React.FC<{ user: User; isOpen: boolean; onClose: () => void; onLo
           </div>
 
           <div className="p-6 flex items-center gap-4 border-b border-white/5">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-600 to-pink-600 flex items-center justify-center text-lg font-bold">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-600 to-pink-600 flex items-center justify-center text-lg font-bold shadow-lg">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 overflow-hidden">

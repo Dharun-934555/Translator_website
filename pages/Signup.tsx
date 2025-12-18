@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User } from '../types';
+import { Logo } from '../App';
 
 interface SignupProps {
   onSignup: (user: User) => void;
@@ -59,9 +60,11 @@ const Signup: React.FC<SignupProps> = ({ onSignup }) => {
     <div className="flex flex-col items-center justify-center min-h-[80vh]">
       <div className="glass-card p-8 rounded-2xl w-full max-w-md shadow-2xl">
         <div className="text-center mb-8">
-          <i className="fas fa-user-plus text-5xl text-indigo-400 mb-4"></i>
+          <div className="flex justify-center mb-4">
+            <Logo size={64} />
+          </div>
           <h1 className="text-3xl font-bold">Create Account</h1>
-          <p className="text-gray-400 mt-2">Start translating anything instantly</p>
+          <p className="text-gray-400 mt-2">Start your journey with LinguistAI</p>
         </div>
 
         {error && (
